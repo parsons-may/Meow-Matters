@@ -7,6 +7,7 @@ public record Cat(
         String breed,
         String image,
         String summary,
-        String alt
+        String alt,
+        String adoptionStatus
 ) {
 }
