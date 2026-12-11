@@ -18,7 +18,7 @@ public class CatRepository {
     }
 
     public List<Cat> findAll() {
-        String sql = "SELECT id, name, age, breed, image, summary, alt FROM cats ORDER BY id";
+        String sql = "SELECT id, name, age, breed, image, summary, alt, adoption_status FROM cats ORDER BY id";
         return jdbcTemplate.query(sql, (rs, rowNum) -> new Cat(
                 rs.getLong("id"),
                 rs.getString("name"),
@@ -26,7 +26,8 @@ public class CatRepository {
                 rs.getString("breed"),
                 rs.getString("image"),
                 rs.getString("summary"),
-                rs.getString("alt")
+                rs.getString("alt"),
+                rs.getString("adoption_status")
         ));
     }
 }
