@@ -45,4 +45,34 @@ class CatConstraintsTest {
         insertCat(100, "Biscuit", 30, "available");
         assertEquals(7, countCats());
     }
+
+    @Test
+    void rejectsAgeAboveMaximum() {
+        assertThrows(DataIntegrityViolationException.class, () -> insertCat(100,"Biscuit", 31, "available"));
+        assertEquals(6, countCats());
+    }
+
+    @Test
+    void rejectsUnknownStatus() {
+        assertThrows(DataIntegrityViolationException.class, () -> insertCat(100,"Biscuit", 30, "sold"));
+        assertEquals(6, countCats());
+    }
+
+    @Test
+    void rejectsDuplicateName() {
+        assertThrows(DataIntegrityViolationException.class, () -> insertCat(100, "Lily", 30, "available"));
+        assertEquals(6, countCats());
+    }
+
+    @Test
+    void rejectsMissingName() {
+        assertThrows(DataIntegrityViolationException.class, () -> insertCat(100,null, 30, "available"));
+        assertEquals(6, countCats());
+    }
+
+    @Test
+    void rejectsDuplicateId() {
+        assertThrows(DataIntegrityViolationException.class, () -> insertCat(1,"Biscuit", 30, "available"));
+        assertEquals(6, countCats());
+    }
 }
